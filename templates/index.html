@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Mascotas</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #FFFF00;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #245b70;
+        }
+
+        button {
+            background-color: #d09306;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #20586b;
+        }
+
+        table {
+            margin: 25px auto;
+            border-collapse: collapse;
+            width: 80%;
+            background-color: white;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 12px;
+        }
+
+        th {
+            background-color: #27245387;
+            color: white;
+        }
+
+        h2 {
+            color: #27245387;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🐾 Registro de Mascotas</h1>
+
+    <p>Selecciona el tipo de búsqueda que deseas realizar.</p>
+
+    <form action="/" method="GET">
+
+        <button type="submit" name="busqueda" value="todas">
+            Mostrar todas
+        </button>
+
+        <button type="submit" name="busqueda" value="perros">
+            Buscar perros
+        </button>
+
+        <button type="submit" name="busqueda" value="letra">
+            Nombres con L
+        </button>
+
+        <button type="submit" name="busqueda" value="edad">
+            Mayores de 5 años
+        </button>
+
+    </form>
+
+    <h2>Resultados de la búsqueda</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Especie</th>
+            <th>Edad</th>
+        </tr>
+
+        {% for mascota in mascotas %}
+        <tr>
+            <td>{{ mascota[0] }}</td>
+            <td>{{ mascota[1] }}</td>
+            <td>{{ mascota[2] }}</td>
+            <td>{{ mascota[3] }} años</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p>Total de mascotas encontradas: {{ mascotas|length }}</p>
+
+</body>
+</html>
